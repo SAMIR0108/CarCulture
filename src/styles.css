@@ -1,0 +1,20 @@
+/* Basic layout & responsive iframe */
+*{box-sizing:border-box}
+body,html,#root{height:100%;margin:0}
+.app-shell{display:flex;flex-direction:column;min-height:100vh}
+.react-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#111;color:#fff}
+.react-nav .brand a{color:white;text-decoration:none;font-weight:700}
+.react-nav ul{list-style:none;display:flex;gap:12px;margin:0;padding:0}
+.react-nav a{color:#ddd;text-decoration:none;font-size:14px}
+.content{flex:1;display:flex;flex-direction:column}
+.iframe-wrapper{flex:1;min-height:60vh;padding:12px}
+.iframe-wrapper iframe{width:100%;height:80vh;border-radius:8px;border:1px solid #ddd}
+
+/* footer */
+.react-footer{padding:12px 16px;background:#f5f5f5;text-align:center;font-size:14px}
+
+/* Responsive nav for small screens */
+@media (max-width:768px){
+  .react-nav ul{display:none}
+  .iframe-wrapper iframe{height:70vh}
+}
