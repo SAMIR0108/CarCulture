@@ -126,6 +126,7 @@ body {
   border: none;
   cursor: pointer;
   font-family: var(--font-family);
+  margin: 4px;
 }
 
 .btn:hover {
