@@ -1,0 +1,229 @@
+/* Card Component Styles */
+
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+/* Card Variants */
+.card-service {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-testimonial {
+  padding: var(--spacing-xl);
+  height: 100%;
+}
+
+.card-testimonial::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
+}
+
+.card-gallery {
+  border-radius: var(--radius-md);
+}
+
+.card-before-after {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Hover Effects */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: translateY(-10px);
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .card-service.card-hover:hover .card-image img {
+    transform: scale(1.1);
+  }
+
+  .card-gallery.card-hover:hover img {
+    transform: scale(1.1);
+  }
+
+  .card-gallery.card-hover:hover .card-overlay {
+    transform: translateY(0);
+  }
+
+  .card-before-after.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(255, 102, 0, 0.25);
+  }
+
+  .card-before-after.card-hover:hover .before-image img,
+  .card-before-after.card-hover:hover .after-image img {
+    transform: scale(1.05);
+  }
+}
+
+/* Mobile Touch Effects */
+@media (hover: none) and (pointer: coarse) {
+  .card-hover {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .card-hover:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+
+  .card-service {
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.15);
+  }
+
+  .card-testimonial {
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.15);
+  }
+
+  .card-gallery .card-overlay {
+    transform: translateY(0);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  }
+
+  .card-before-after {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.2);
+  }
+}
+
+/* Card Image */
+.card-image {
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+/* Card Content */
+.card-content {
+  padding: var(--spacing-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content h3 {
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-content p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex: 1;
+}
+
+/* Card Overlay */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, var(--color-overlay-dark));
+  color: white;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+}
+
+.card-overlay h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--spacing-xs) 0;
+  color: var(--color-primary);
+}
+
+.card-overlay p {
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--spacing-sm) 0;
+  opacity: 0.9;
+}
+
+/* Mobile tap indicators */
+@media (hover: none) and (pointer: coarse) {
+  .card-hover::before {
+    content: "👆";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 1px 4px;
+    border-radius: 6px;
+    font-size: 0.5rem;
+    z-index: var(--z-tooltip);
+    animation: none;
+    opacity: 0.6;
+  }
+
+  @keyframes cardTapHint {
+    0%,
+    96%,
+    100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    2%,
+    6% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card-content {
+    padding: var(--spacing-md);
+  }
+
+  .card-overlay {
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-content {
+    padding: var(--spacing-sm);
+  }
+
+  .card-content h3 {
+    font-size: var(--font-size-lg);
+  }
+}

@@ -9,12 +9,15 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.7.0",
-    "git": "^0.1.5",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.294.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.14.1"
+    "react-router-dom": "^6.14.1",
+    "swiper": "^11.2.10"
   },
   "devDependencies": {
+    "@types/react": "^19.2.7",
     "vite": "^5.0.0"
   }
 }
